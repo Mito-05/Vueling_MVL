@@ -74,4 +74,29 @@
     setTimeout(() => {
         popup.classList.add('vy-visible');
     }, 3000);
+    const NEWSLETTER_URL = 'https://www.vueling.com/es/servicios-vueling/mas-servicios-vueling/newsletter-vuela';
+    const form = popup.querySelector('form');
+    const input = popup.querySelector('input');
+    const error = popup.querySelector('.vy-error');
+    const closeButton = popup.querySelector('.vy-close');
+
+    closeButton.addEventListener('click', () => {
+        popup.remove();
+        style.remove();
+    });
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const email = input.value.trim();
+        const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+        if (!isValid) {
+        error.textContent = 'Introduce un email válido.';
+        input.focus();
+        return;
+        }
+
+        error.textContent = '';
+        window.location.href = NEWSLETTER_URL;
+    });
     })();
