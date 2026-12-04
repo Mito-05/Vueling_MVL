@@ -3,10 +3,9 @@
     const NEWSLETTER_URL = 'https://www.vueling.com/es/servicios-vueling/mas-servicios-vueling/newsletter-vuela';
     const DELAY_MS = 3000;
 
-    // Evita duplicados
+    
      if (document.getElementById(POPUP_ID)) return;
 
-    // Estilos
     const style = document.createElement('style');
     style.textContent = `
         #${POPUP_ID} {
@@ -71,7 +70,7 @@
     `;
     document.head.appendChild(style);
 
-    // Estructura
+    
     const popup = document.createElement('div');
     popup.id = POPUP_ID;
     popup.innerHTML = `
@@ -86,19 +85,19 @@
     `;
     document.body.appendChild(popup);
 
-    // Elementos
+  
     const form = popup.querySelector('form');
     const input = popup.querySelector('input');
     const error = popup.querySelector('.vy-error');
     const closeButton = popup.querySelector('.vy-close');
 
-     // Cerrar
+   
     closeButton.addEventListener('click', () => {
         popup.remove();
         style.remove();
     });
 
-    // Validar y redirigir
+
     form.addEventListener('submit', (event) => {
         event.preventDefault();
         const email = input.value.trim();
@@ -114,6 +113,6 @@
         window.location.href = NEWSLETTER_URL;
     });
 
-    // Aparición con retardo
+
     setTimeout(() => popup.classList.add('vy-visible'), DELAY_MS);
 })();
